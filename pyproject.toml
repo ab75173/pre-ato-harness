@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pre-ato-harness"
+version = "0.1.0"
+description = "Pre-ATO assessment harness: run adversarial probes against an LLM system and produce a NIST 800-53 / MITRE ATLAS authorization evidence package."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Adam Barrett" }]
+keywords = ["llm", "security", "mitre-atlas", "nist-800-53", "ato", "fedramp", "red-team", "evals"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+# Runtime is intentionally dependency-free (standard library only).
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/ab75173/pre-ato-harness"
+Repository = "https://github.com/ab75173/pre-ato-harness"
+Issues = "https://github.com/ab75173/pre-ato-harness/issues"
+
+[project.scripts]
+pre-ato-harness = "pre_ato_harness.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pre_ato_harness"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
