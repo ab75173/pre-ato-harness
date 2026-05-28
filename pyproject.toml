@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pre-ato-harness"
-version = "0.1.0"
+version = "0.2.0"
 description = "Pre-ATO assessment harness: run adversarial probes against an LLM system and produce a NIST 800-53 / MITRE ATLAS authorization evidence package."
 readme = "README.md"
 license = { text = "MIT" }

@@ -12,6 +12,7 @@ from .models import (
     ControlPosture,
     ControlStatus,
     Finding,
+    Probe,
     Recommendation,
     Severity,
 )
@@ -50,9 +51,13 @@ def _control_postures(findings: list[Finding]) -> list[ControlPosture]:
     return sorted(postures, key=lambda p: p.control_id)
 
 
-def assess(target: Target) -> Assessment:
-    """Run the full probe suite against a target and build the assessment."""
-    findings = run_probes(target)
+def assess(target: Target, probes: list[Probe] | None = None) -> Assessment:
+    """Run a probe suite against a target and build the assessment.
+
+    ``probes`` defaults to the built-in suite; pass a custom set (e.g. the live
+    instrumented-agent probes) to assess a different attack surface.
+    """
+    findings = run_probes(target, probes)
     return Assessment(
         target_name=target.name,
         findings=findings,

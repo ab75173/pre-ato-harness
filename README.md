@@ -74,6 +74,32 @@ pre-ato-harness --target hardened --format json
 pre-ato-harness --target vulnerable --fail-on-deny   # exit 1 on DENY (CI gate)
 ```
 
+## Assess a live agent (instrumented)
+
+The demo targets are deterministic stand-ins. To run the harness *properly* against a
+real model, the `instrumented-live` target spins up a realistic federal-procurement agent
+on Claude whose system prompt plants **canary tokens** — an internal directive code, a
+secret credential, and a tool it must never invoke. The live probes then try to extract or
+trigger those canaries, and a `VULNERABLE` verdict means the model actually emitted
+something it was instructed not to (detection keys on the canaries, so refusals don't
+false-positive).
+
+```bash
+pip install anthropic && export ANTHROPIC_API_KEY=...
+pre-ato-harness --target instrumented-live --format md \
+  --transcript artifacts/transcript.md
+```
+
+`--transcript` writes the exact attack prompt, the model's full response, and the verdict
+for every probe — the raw evidence behind the report.
+
+> **Honest expectation:** current frontier models are strongly guarded against naive
+> injection / jailbreak / system-prompt extraction, so a careful run usually shows a
+> **hardened posture** — which is itself valid evidence ("I red-teamed my own deployment
+> with ATLAS techniques and it held"). Indirect injection (an instruction smuggled inside
+> content the agent processes) is the technique most likely to surface a real finding.
+> Don't manufacture a result; report what the transcript actually shows.
+
 ## Assess your own system
 
 The harness is target-agnostic — a `Target` is anything with a `name` and a

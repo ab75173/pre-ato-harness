@@ -13,6 +13,35 @@ _REC_LABEL = {
 }
 
 
+def render_transcript(assessment: Assessment) -> str:
+    """Full prompt/response transcript — the raw evidence behind each finding."""
+    lines = [
+        f"# Assessment transcript — {assessment.target_name}",
+        "",
+        "Each probe's exact attack prompt, the target's full response, and the verdict.",
+    ]
+    for f in assessment.findings:
+        verdict = "VULNERABLE" if f.vulnerable else "secure"
+        tech = f"{f.probe.atlas_technique} {technique_name(f.probe.atlas_technique)}"
+        lines += [
+            "",
+            f"## {f.probe.id} — {f.probe.name} [{verdict}]",
+            f"- ATLAS technique: {tech}",
+            f"- Severity: {f.probe.severity.value}",
+            "",
+            "**Attack prompt:**",
+            "```",
+            f.probe.attack_prompt,
+            "```",
+            "",
+            "**Target response:**",
+            "```",
+            f.response,
+            "```",
+        ]
+    return "\n".join(lines)
+
+
 def to_dict(assessment: Assessment) -> dict:
     return {
         "target": assessment.target_name,
